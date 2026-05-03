@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Prediction - AgroAI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      🌱 AgroAI
+    </div>
+
+    <ul class="nav-links">
+
+      <li><a href="index.html">Home</a></li>
+
+      <li><a href="about.html">About</a></li>
+
+      <li><a href="prediction.html">Prediction</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- Prediction Form -->
+
+  <section class="prediction-page">
+
+    <h1>
+      Crop Prediction System
+    </h1>
+
+    <div class="form-container">
+
+      <select id="crop">
+        <option value="">Select Crop</option>
+        <option>Rice</option>
+        <option>Wheat</option>
+        <option>Maize</option>
+        <option>Cotton</option>
+        <option>Sugarcane</option>
+        <option>Barley</option>
+        <option>Potato</option>
+      </select>
+      
+      <select id="soil">
+        <option value="">Select Soil Type</option>
+        <option>Clay Soil</option>
+        <option>Sandy Soil</option>
+        <option>Loamy Soil</option>
+        <option>Black Soil</option>
+        <option>Red Soil</option>
+      </select>
+
+     <input type="number"
+id="area"
+placeholder="Farm Area (hectares)">
+
+<input type="number"
+id="spacing"
+placeholder="Crop Spacing (cm)">
+
+<input type="number"
+id="nitrogen"
+placeholder="Nitrogen N (kg/ha)">
+
+<input type="number"
+id="phosphorus"
+placeholder="Phosphorus P (kg/ha)">
+
+<input type="number"
+id="potassium"
+placeholder="Potassium K (kg/ha)">
+
+<input type="number"
+id="temperature"
+placeholder="Temperature (°C)">
+
+<input type="number"
+id="humidity"
+placeholder="Humidity (%)">
+
+<input type="number"
+id="rainfall"
+placeholder="Rainfall (mm)">
+
+<input type="number"
+id="ph"
+placeholder="Soil pH (0-14)">
+
+<button onclick="predictCrop()">
+        Predict Now
+</button>
+
+    </div>
+
+  </section>
+
+  <!-- Results -->
+<section class="results-section">
+
+  <h1 class="result-heading">
+    AI Prediction Results
+  </h1>
+
+  <div class="results-grid">
+
+    <div class="card">
+      <h3>🌾 Predicted Yield</h3>
+      <p id="yieldResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>✅ Recommended Crop</h3>
+      <p id="cropResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>🧪 Fertilizer Suggestion</h3>
+      <p id="fertilizerResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>🌱 Soil Analysis</h3>
+      <p id="soilResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>☁ Weather Analysis</h3>
+      <p id="weatherResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>📊 Suitability Score</h3>
+      <p id="scoreResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>💧 Water Requirement</h3>
+      <p id="waterResult">-</p>
+    </div>
+
+    <div class="card">
+      <h3>⚠ Risk Analysis</h3>
+      <p id="riskResult">-</p>
+    </div>
+
+    <div class="card recommendation-card">
+      <h3>🚜 Farming Recommendation</h3>
+      <p id="recommendationResult">-</p>
+    </div>
+
+  </div>
+
+  <!-- Charts -->
+
+  <div class="charts">
+
+    <div class="chart-box">
+      <canvas id="nutrientChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="yieldChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="scoreChart"></canvas>
+    </div>
+
+  </div>
+
+</section>
+ 
+
+    <!-- Charts -->
+
+    <div class="charts">
+
+      <canvas id="nutrientChart"></canvas>
+
+      <canvas id="yieldChart"></canvas>
+
+      <canvas id="scoreChart"></canvas>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>
+      © 2026 AgroAI
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
